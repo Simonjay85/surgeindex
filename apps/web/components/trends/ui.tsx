@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight, Flame, MessageSquare } from "lucide-react";
 import { formatCompact, formatFull, formatUtcTime, formatVnClock } from "../../lib/trends/format";
 import { externalRel, formatMetricValue, getSourceMeta, TREND_SOURCES, type SourceMeta, type TrendBoard, type TrendItem, type TrendSource } from "../../lib/trends/types";
+import { proxiedImg } from "../../lib/trends/img";
 import { PlatformIcon } from "./platform-icon";
+import { TickerGhost } from "./ticker-ghost";
 import { UpdatedPulse } from "./client";
 import { BoardFreshness } from "./freshness";
 import { getDonateConfig } from "../../lib/donate";
@@ -118,6 +120,7 @@ export function TrendFooter() {
                 Ủng hộ SurgeIndex
               </Link>
             ) : null}
+            <Link href="/about">About</Link>
             <Link href="/methodology">Methodology</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
@@ -204,7 +207,7 @@ export function Thumb({ item, meta, size = "sm" }: { item: TrendItem; meta: Sour
   if (item.thumbnail) {
     return (
       <span className={`t-thumb is-${size}`}>
-        <img src={item.thumbnail} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" width={size === "lg" ? 176 : size === "md" ? 112 : 48} height={size === "lg" ? 99 : size === "md" ? 63 : 48} />
+        <img src={proxiedImg(item.thumbnail)} alt={item.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" width={size === "lg" ? 176 : size === "md" ? 112 : 48} height={size === "lg" ? 99 : size === "md" ? 63 : 48} />
       </span>
     );
   }
@@ -417,8 +420,10 @@ export interface TickerEntry {
   board: TrendBoard;
 }
 
-export function Ticker({ entries }: { entries: TickerEntry[] }) {
+export function Ticker({ entries, serverNow = 0 }: { entries: TickerEntry[]; serverNow?: number }) {
   if (!entries.length) return null;
+  // eslint-disable-next-line react-hooks/purity -- captured once per server render so HTML and hydration agree
+  const now = serverNow || Date.now();
   const track = (hidden: boolean) => (
     <ul className="t-ticker-track" aria-hidden={hidden || undefined}>
       {entries.map(({ item, source, region, board }) => {
@@ -449,7 +454,7 @@ export function Ticker({ entries }: { entries: TickerEntry[] }) {
       <div className="t-ticker-viewport">
         <div className="t-ticker-move">
           {track(false)}
-          {track(true)}
+          <TickerGhost serverNow={now} entries={entries.map(({ item, source, region, board }) => ({ item, source, region, board: { status: board.status, fetchedAt: board.fetchedAt, note: board.note } }))} />
         </div>
       </div>
     </div>

@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../lib/server/authorization", () => ({ requireVerifiedApiUser: mocks.requireVerifiedApiUser }));
 vi.mock("../lib/server/turnstile", () => ({ verifyTurnstile: mocks.verifyTurnstile }));
 
-import { PATCH } from "../app/api/owner/sites/[siteId]/settings/route";
+import { PATCH } from "../app/(main)/api/owner/sites/[siteId]/settings/route";
 
 const enabled = process.env.RUN_DB_TESTS === "1" && process.env.APP_MODE === "production" && process.env.DATA_PROVIDER === "postgres" && Boolean(process.env.DATABASE_URL);
 const suffix = Date.now().toString(36);

@@ -21,7 +21,7 @@ vi.mock("next/link", () => ({
   default: ({ children, ...props }: { children: React.ReactNode } & Record<string, unknown>) => <a {...props}>{children}</a>,
 }));
 
-import SubmitPage from "../app/submit/page";
+import SubmitPage from "../app/(main)/submit/page";
 
 describe("submit page authorization UI boundary", () => {
   afterEach(() => cleanup());

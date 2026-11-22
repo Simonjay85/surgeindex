@@ -39,10 +39,10 @@ vi.mock("../lib/server/fanward-service", () => {
   };
 });
 
-import { PATCH as saveDraft } from "../app/api/fanward/me/route";
-import { POST as submitDraft } from "../app/api/fanward/me/submit/route";
-import { GET as listCreators } from "../app/api/fanward/creators/route";
-import { POST as reviewCreator } from "../app/api/admin/fanward/[profileId]/review/route";
+import { PATCH as saveDraft } from "../app/(main)/api/fanward/me/route";
+import { POST as submitDraft } from "../app/(main)/api/fanward/me/submit/route";
+import { GET as listCreators } from "../app/(main)/api/fanward/creators/route";
+import { POST as reviewCreator } from "../app/(main)/api/admin/fanward/[profileId]/review/route";
 
 const user = { id: "fanward-user", role: "user", emailVerified: true };
 

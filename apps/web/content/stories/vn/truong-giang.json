@@ -3,8 +3,13 @@
   "url": "/vn/truong-giang",
   "region": "vn",
   "name": "Trường Giang",
-  "aliases": ["Mười Khó"],
-  "keywords": ["2 Ngày 1 Đêm", "2N1Đ"],
+  "aliases": [
+    "Mười Khó"
+  ],
+  "keywords": [
+    "2 Ngày 1 Đêm",
+    "2N1Đ"
+  ],
   "category": "showbiz-vn",
   "category_label": "Showbiz VN",
   "entity_type": "person",
@@ -15,7 +20,11 @@
     "label": "Đã qua đỉnh · Dư âm",
     "explanation": "Câu chuyện này bùng lên đầu tháng 9/2026, đạt đỉnh quanh ngày 16/9/2026 và hiện chỉ còn dư âm trên YouTube Shorts. Trang này là bản ghi lại, không phải bảng “đang hot” theo giờ."
   },
-  "peak_window": { "start": "2026-09-01", "peak": "2026-09-16", "end": "2026-10-26" },
+  "peak_window": {
+    "start": "2026-09-01",
+    "peak": "2026-09-16",
+    "end": "2026-10-26"
+  },
   "peak_window_label": "đầu tháng 9/2026 → 16/9/2026",
   "peak_label": "Đỉnh: tháng 9/2026",
   "first_signal_platform": "threads",
@@ -23,7 +32,7 @@
   "last_updated": "2026-10-26",
   "last_updated_label": "26/10/2026",
   "seo": {
-    "title": "Trường Giang: từ Threads tới 2 Ngày 1 Đêm — Surge Story | SurgeIndex VN",
+    "title": "Trường Giang: từ Threads tới 2 Ngày 1 Đêm | SurgeIndex",
     "description": "Timeline Trường Giang tháng 9/2026: clip cũ được đào lại trên Threads, làn sóng tranh luận, thư xin lỗi, thông báo tạm vắng mặt ở 2 Ngày 1 Đêm ngày 16/9, và tập 103 đầu tiên không có anh."
   },
   "quick_answer": "Đầu tháng 9/2026, các clip cũ của Trường Giang trong các gameshow nhiều năm trước bắt đầu được chia sẻ lại trên Threads và gây tranh luận về cách tương tác với đồng nghiệp và giới hạn của việc tạo tiếng cười. Sau đó nghệ sĩ đăng thư xin lỗi, nói rằng có lúc mình chưa đủ tinh tế, chưa đủ trưởng thành. Ngày 16/9/2026, Trường Giang thông báo tạm vắng mặt ở buổi quay 2 Ngày 1 Đêm sắp tới để “suy ngẫm và học hỏi thêm”. Tập 103, phát sóng tối 4/10/2026, là tập đầu tiên của hành trình Đồng Tháp không có Trường Giang.",
@@ -81,9 +90,24 @@
         "Theo bài báo tổng hợp, làn sóng này bắt đầu sau khi Trường Giang đăng bài ủng hộ sản phẩm mới của ca sĩ Jack (J97)."
       ],
       "sources": [
-        { "url": "https://vietnamnet.vn/truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum-2555776.html", "title": "Nghệ sĩ Trường Giang rút khỏi chương trình '2 ngày 1 đêm' giữa lùm xùm", "publisher": "VietNamNet", "role": "primary" },
-        { "url": "https://tienphong.vn/truong-giang-thong-bao-nong-post1876831.tpo", "title": "Trường Giang rút khỏi '2 ngày 1 đêm'", "publisher": "Tiền Phong", "role": "primary" },
-        { "url": "https://www.vietnam.vn/en/nghe-si-truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum", "title": "Nghệ sĩ Trường Giang rút khỏi chương trình 2 Ngày 1 Đêm giữa lùm xùm", "publisher": "Vietnam.vn", "role": "secondary" }
+        {
+          "url": "https://vietnamnet.vn/truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum-2555776.html",
+          "title": "Nghệ sĩ Trường Giang rút khỏi chương trình '2 ngày 1 đêm' giữa lùm xùm",
+          "publisher": "VietNamNet",
+          "role": "primary"
+        },
+        {
+          "url": "https://tienphong.vn/truong-giang-thong-bao-nong-post1876831.tpo",
+          "title": "Trường Giang rút khỏi '2 ngày 1 đêm'",
+          "publisher": "Tiền Phong",
+          "role": "primary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/nghe-si-truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum",
+          "title": "Nghệ sĩ Trường Giang rút khỏi chương trình 2 Ngày 1 Đêm giữa lùm xùm",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        }
       ]
     },
     {
@@ -97,8 +121,18 @@
         "Anh cũng mong khán giả không tranh cãi hay bênh vực vì thương mình mà gây thêm ồn ào."
       ],
       "sources": [
-        { "url": "https://tienphong.vn/truong-giang-thong-bao-nong-post1876831.tpo", "title": "Trường Giang rút khỏi '2 ngày 1 đêm'", "publisher": "Tiền Phong", "role": "primary" },
-        { "url": "https://www.vietnam.vn/en/truong-giang-thong-bao-nong", "title": "Trường Giang thông báo nóng sau ồn ào", "publisher": "Vietnam.vn", "role": "secondary" }
+        {
+          "url": "https://tienphong.vn/truong-giang-thong-bao-nong-post1876831.tpo",
+          "title": "Trường Giang rút khỏi '2 ngày 1 đêm'",
+          "publisher": "Tiền Phong",
+          "role": "primary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/truong-giang-thong-bao-nong",
+          "title": "Trường Giang thông báo nóng sau ồn ào",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        }
       ]
     },
     {
@@ -113,10 +147,30 @@
       ],
       "note": "Lưu ý: đây là tạm vắng mặt ở buổi quay sắp tới, không phải thông báo rời chương trình vĩnh viễn trong các nguồn đã kiểm tra.",
       "sources": [
-        { "url": "https://lifestyle.zingnews.vn/truong-giang-thong-bao-tam-rut-khoi-show-2-ngay-1-dem-post1683625.html", "title": "Trường Giang thông báo tạm rút khỏi show '2 ngày 1 đêm'", "publisher": "Znews", "role": "primary" },
-        { "url": "https://vietnamnet.vn/truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum-2555776.html", "title": "Nghệ sĩ Trường Giang rút khỏi chương trình '2 ngày 1 đêm' giữa lùm xùm", "publisher": "VietNamNet", "role": "primary" },
-        { "url": "https://www.vietnam.vn/en/truong-giang-tam-rut-khoi-2-ngay-1-dem", "title": "Trường Giang tạm rút khỏi 2 Ngày 1 Đêm", "publisher": "Vietnam.vn", "role": "secondary" },
-        { "url": "https://www.vietnam.vn/en/nghe-si-truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum", "title": "Nghệ sĩ Trường Giang rút khỏi chương trình 2 Ngày 1 Đêm giữa lùm xùm", "publisher": "Vietnam.vn", "role": "secondary" }
+        {
+          "url": "https://lifestyle.zingnews.vn/truong-giang-thong-bao-tam-rut-khoi-show-2-ngay-1-dem-post1683625.html",
+          "title": "Trường Giang thông báo tạm rút khỏi show '2 ngày 1 đêm'",
+          "publisher": "Znews",
+          "role": "primary"
+        },
+        {
+          "url": "https://vietnamnet.vn/truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum-2555776.html",
+          "title": "Nghệ sĩ Trường Giang rút khỏi chương trình '2 ngày 1 đêm' giữa lùm xùm",
+          "publisher": "VietNamNet",
+          "role": "primary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/truong-giang-tam-rut-khoi-2-ngay-1-dem",
+          "title": "Trường Giang tạm rút khỏi 2 Ngày 1 Đêm",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/nghe-si-truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum",
+          "title": "Nghệ sĩ Trường Giang rút khỏi chương trình 2 Ngày 1 Đêm giữa lùm xùm",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        }
       ]
     },
     {
@@ -130,8 +184,18 @@
         "Trang này ghi nhận đúng sự khác biệt “quay trước / phát sau” đó, thay vì viết gọn thành “vẫn tham gia” hay “đã rời show”."
       ],
       "sources": [
-        { "url": "https://tuoitre.vn/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai-100260921125146601.htm", "title": "Trường Giang vẫn lên sóng 2 ngày 1 đêm, khán giả tranh cãi", "publisher": "Tuổi Trẻ", "role": "primary" },
-        { "url": "https://www.vietnam.vn/en/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai", "title": "Trường Giang vẫn lên sóng 2 Ngày 1 Đêm, khán giả tranh cãi", "publisher": "Vietnam.vn", "role": "secondary" }
+        {
+          "url": "https://tuoitre.vn/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai-100260921125146601.htm",
+          "title": "Trường Giang vẫn lên sóng 2 ngày 1 đêm, khán giả tranh cãi",
+          "publisher": "Tuổi Trẻ",
+          "role": "primary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai",
+          "title": "Trường Giang vẫn lên sóng 2 Ngày 1 Đêm, khán giả tranh cãi",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        }
       ]
     },
     {
@@ -145,8 +209,18 @@
         "Trang này ghi đúng cả hai cách nói: thông báo chính thức ngày 16/9 là “xin vắng mặt để suy ngẫm”, còn lời thoại trong tập 103 là “đi công tác”. Không tự suy ra mâu thuẫn, không tự kết luận lý do thật."
       ],
       "sources": [
-        { "url": "https://hoahoctro.tienphong.vn/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao-post1882383.tpo", "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast và khách mời chơi game ra sao?", "publisher": "Hoa Học Trò (Tiền Phong)", "role": "primary" },
-        { "url": "https://www.vietnam.vn/en/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao", "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast xoay xở ra sao", "publisher": "Vietnam.vn", "role": "secondary" }
+        {
+          "url": "https://hoahoctro.tienphong.vn/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao-post1882383.tpo",
+          "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast và khách mời chơi game ra sao?",
+          "publisher": "Hoa Học Trò (Tiền Phong)",
+          "role": "primary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao",
+          "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast xoay xở ra sao",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        }
       ]
     },
     {
@@ -161,8 +235,18 @@
       "source_note": "Mốc này không có bài báo riêng. Nguồn đính kèm là bài gần nhất về chương trình trong các nguồn đã kiểm tra.",
       "editor_note": "Nếu có thông báo mới: thêm mốc mới, không sửa mốc cũ.",
       "sources": [
-        { "url": "https://hoahoctro.tienphong.vn/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao-post1882383.tpo", "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast và khách mời chơi game ra sao?", "publisher": "Hoa Học Trò (Tiền Phong)", "role": "primary" },
-        { "url": "https://www.vietnam.vn/en/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao", "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast xoay xở ra sao", "publisher": "Vietnam.vn", "role": "secondary" }
+        {
+          "url": "https://hoahoctro.tienphong.vn/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao-post1882383.tpo",
+          "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast và khách mời chơi game ra sao?",
+          "publisher": "Hoa Học Trò (Tiền Phong)",
+          "role": "primary"
+        },
+        {
+          "url": "https://www.vietnam.vn/en/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao",
+          "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast xoay xở ra sao",
+          "publisher": "Vietnam.vn",
+          "role": "secondary"
+        }
       ]
     }
   ],
@@ -194,26 +278,103 @@
     "Mức độ dư âm trên YouTube Shorts và Threads trong tháng 11/2026"
   ],
   "sources": [
-    { "url": "https://vietnamnet.vn/truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum-2555776.html", "title": "Nghệ sĩ Trường Giang rút khỏi chương trình '2 ngày 1 đêm' giữa lùm xùm", "publisher": "VietNamNet", "date": "2026-09-16", "lang": "vi", "kind": "original" },
-    { "url": "https://tienphong.vn/truong-giang-thong-bao-nong-post1876831.tpo", "title": "Trường Giang rút khỏi '2 ngày 1 đêm'", "publisher": "Tiền Phong", "date": "2026-09-16", "lang": "vi", "kind": "original" },
-    { "url": "https://lifestyle.zingnews.vn/truong-giang-thong-bao-tam-rut-khoi-show-2-ngay-1-dem-post1683625.html", "title": "Trường Giang thông báo tạm rút khỏi show '2 ngày 1 đêm'", "publisher": "Znews", "date": "2026-09-16", "lang": "vi", "kind": "original" },
-    { "url": "https://tuoitre.vn/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai-100260921125146601.htm", "title": "Trường Giang vẫn lên sóng 2 ngày 1 đêm, khán giả tranh cãi", "publisher": "Tuổi Trẻ", "date": "2026-09-21", "lang": "vi", "kind": "original" },
-    { "url": "https://hoahoctro.tienphong.vn/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao-post1882383.tpo", "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast và khách mời chơi game ra sao?", "publisher": "Hoa Học Trò (Tiền Phong)", "date": "2026-10-05", "lang": "vi", "kind": "original" },
-    { "url": "https://www.vietnam.vn/en/nghe-si-truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum", "title": "Nghệ sĩ Trường Giang rút khỏi chương trình 2 Ngày 1 Đêm giữa lùm xùm", "publisher": "Vietnam.vn", "date": "2026-09-16", "lang": "en", "kind": "republished" },
-    { "url": "https://www.vietnam.vn/en/truong-giang-thong-bao-nong", "title": "Trường Giang thông báo nóng sau ồn ào", "publisher": "Vietnam.vn", "date": "2026-09-16", "lang": "en", "kind": "republished" },
-    { "url": "https://www.vietnam.vn/en/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai", "title": "Trường Giang vẫn lên sóng 2 Ngày 1 Đêm, khán giả tranh cãi", "publisher": "Vietnam.vn", "date": "2026-09-21", "lang": "en", "kind": "republished" },
-    { "url": "https://www.vietnam.vn/en/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao", "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast xoay xở ra sao", "publisher": "Vietnam.vn", "date": "2026-10-05", "lang": "en", "kind": "republished" },
-    { "url": "https://www.vietnam.vn/en/truong-giang-tam-rut-khoi-2-ngay-1-dem", "title": "Trường Giang tạm rút khỏi 2 Ngày 1 Đêm", "publisher": "Vietnam.vn", "date": "2026-09-16", "lang": "en", "kind": "republished" }
+    {
+      "url": "https://vietnamnet.vn/truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum-2555776.html",
+      "title": "Nghệ sĩ Trường Giang rút khỏi chương trình '2 ngày 1 đêm' giữa lùm xùm",
+      "publisher": "VietNamNet",
+      "date": "2026-09-16",
+      "lang": "vi",
+      "kind": "original"
+    },
+    {
+      "url": "https://tienphong.vn/truong-giang-thong-bao-nong-post1876831.tpo",
+      "title": "Trường Giang rút khỏi '2 ngày 1 đêm'",
+      "publisher": "Tiền Phong",
+      "date": "2026-09-16",
+      "lang": "vi",
+      "kind": "original"
+    },
+    {
+      "url": "https://lifestyle.zingnews.vn/truong-giang-thong-bao-tam-rut-khoi-show-2-ngay-1-dem-post1683625.html",
+      "title": "Trường Giang thông báo tạm rút khỏi show '2 ngày 1 đêm'",
+      "publisher": "Znews",
+      "date": "2026-09-16",
+      "lang": "vi",
+      "kind": "original"
+    },
+    {
+      "url": "https://tuoitre.vn/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai-100260921125146601.htm",
+      "title": "Trường Giang vẫn lên sóng 2 ngày 1 đêm, khán giả tranh cãi",
+      "publisher": "Tuổi Trẻ",
+      "date": "2026-09-21",
+      "lang": "vi",
+      "kind": "original"
+    },
+    {
+      "url": "https://hoahoctro.tienphong.vn/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao-post1882383.tpo",
+      "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast và khách mời chơi game ra sao?",
+      "publisher": "Hoa Học Trò (Tiền Phong)",
+      "date": "2026-10-05",
+      "lang": "vi",
+      "kind": "original"
+    },
+    {
+      "url": "https://www.vietnam.vn/en/nghe-si-truong-giang-rut-khoi-chuong-trinh-2-ngay-1-dem-giua-lum-xum",
+      "title": "Nghệ sĩ Trường Giang rút khỏi chương trình 2 Ngày 1 Đêm giữa lùm xùm",
+      "publisher": "Vietnam.vn",
+      "date": "2026-09-16",
+      "lang": "en",
+      "kind": "republished"
+    },
+    {
+      "url": "https://www.vietnam.vn/en/truong-giang-thong-bao-nong",
+      "title": "Trường Giang thông báo nóng sau ồn ào",
+      "publisher": "Vietnam.vn",
+      "date": "2026-09-16",
+      "lang": "en",
+      "kind": "republished"
+    },
+    {
+      "url": "https://www.vietnam.vn/en/truong-giang-van-len-song-2-ngay-1-dem-khan-gia-tranh-cai",
+      "title": "Trường Giang vẫn lên sóng 2 Ngày 1 Đêm, khán giả tranh cãi",
+      "publisher": "Vietnam.vn",
+      "date": "2026-09-21",
+      "lang": "en",
+      "kind": "republished"
+    },
+    {
+      "url": "https://www.vietnam.vn/en/2-ngay-1-dem-tap-103-truong-giang-vang-mat-dan-cast-va-khach-moi-xoay-xo-ra-sao",
+      "title": "2 Ngày 1 Đêm tập 103: Trường Giang vắng mặt, dàn cast xoay xở ra sao",
+      "publisher": "Vietnam.vn",
+      "date": "2026-10-05",
+      "lang": "en",
+      "kind": "republished"
+    },
+    {
+      "url": "https://www.vietnam.vn/en/truong-giang-tam-rut-khoi-2-ngay-1-dem",
+      "title": "Trường Giang tạm rút khỏi 2 Ngày 1 Đêm",
+      "publisher": "Vietnam.vn",
+      "date": "2026-09-16",
+      "lang": "en",
+      "kind": "republished"
+    }
   ],
   "sources_note": "Bản tiếng Anh của Vietnam.vn dẫn lại các bài gốc tiếng Việt; trang này ưu tiên link bài gốc và giữ Vietnam.vn làm nguồn phụ.",
-  "related_entities": ["2 Ngày 1 Đêm", "Nhã Phương", "Jack (J97)"],
+  "related_entities": [
+    "2 Ngày 1 Đêm",
+    "Nhã Phương",
+    "Jack (J97)"
+  ],
   "newsletter": {
     "title": "Nhận bản tin sáng — VN hot gì hôm nay",
     "status": "coming-soon",
     "label": "Sắp ra mắt"
   },
   "live": true,
-  "live_keywords": ["Trường Giang", "2 ngày 1 đêm"],
+  "live_keywords": [
+    "Trường Giang",
+    "2 ngày 1 đêm"
+  ],
   "live_started_at": "2026-10-27T02:00:00+07:00",
   "exclude_from_boards": true,
   "show_heat_score": false

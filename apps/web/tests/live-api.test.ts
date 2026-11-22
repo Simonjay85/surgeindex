@@ -7,7 +7,7 @@ vi.mock("../lib/server/public-provider", () => ({ getPublicDataProvider: () => (
 vi.mock("../lib/server/realtime", () => ({ getRealtimeSnapshot: async () => ({}) }));
 vi.mock("@surge/config", () => ({ getServerEnv: () => ({ REALTIME_PROVIDER: "none" }) }));
 
-import { GET, POST } from "../app/api/live/[siteId]/route";
+import { GET, POST } from "../app/(main)/api/live/[siteId]/route";
 
 let dir = "";
 beforeEach(async () => {

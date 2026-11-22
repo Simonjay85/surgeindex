@@ -12,7 +12,7 @@ vi.mock("../lib/server/turnstile", () => ({ verifyTurnstile: mocks.verifyTurnsti
 vi.mock("../lib/server/email", () => ({ sendTransactionalEmail: mocks.sendTransactionalEmail }));
 vi.mock("@surge/config", () => ({ getServerEnv: () => mocks.env }));
 
-import { POST } from "../app/api/tips/route";
+import { POST } from "../app/(main)/api/tips/route";
 import { tipSchema } from "../lib/tips/schema";
 import { resetTipRateLimit, tipRateLimit } from "../lib/tips/store";
 

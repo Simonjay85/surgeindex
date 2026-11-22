@@ -1,0 +1,25 @@
+# SurgeIndex
+
+> SurgeIndex is an independent index of public platform charts and feeds — Top 10 boards for Google Trends, YouTube, Wikipedia, Reddit, Hacker News, GitHub, Amazon, eBay and Vietnamese news, refreshed hourly.
+
+## Boards
+- All boards: https://surgeindex.lol/top-10
+- Google Trends: https://surgeindex.lol/top-10/google-trends
+- YouTube: https://surgeindex.lol/top-10/youtube
+- Wikipedia: https://surgeindex.lol/top-10/wikipedia
+- Reddit: https://surgeindex.lol/top-10/reddit
+- Hacker News: https://surgeindex.lol/top-10/hackernews
+- GitHub: https://surgeindex.lol/top-10/github
+- Amazon: https://surgeindex.lol/top-10/amazon
+- eBay: https://surgeindex.lol/top-10/ebay
+- VN news: https://surgeindex.lol/top-10/news
+- TikTok Shop VN: https://surgeindex.lol/top-10/tiktok-shop
+
+## Reference
+- About: https://surgeindex.lol/about
+- Methodology: https://surgeindex.lol/methodology
+- Surge Story (VN): https://surgeindex.lol/vn/stories
+- RSS feed: https://surgeindex.lol/feed.xml
+- Sitemap: https://surgeindex.lol/sitemap.xml
+- Privacy: https://surgeindex.lol/privacy
+- Terms: https://surgeindex.lol/terms

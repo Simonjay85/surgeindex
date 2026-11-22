@@ -32,7 +32,7 @@ import {
   normalizeFanwardDraftInput,
   normalizeFanwardReviewReason,
 } from "../lib/server/fanward-service";
-import sitemap from "../app/sitemap";
+import sitemap from "../app/(main)/sitemap";
 import type { RepositoryFanwardScore } from "@surge/db";
 
 const score: RepositoryFanwardScore = {

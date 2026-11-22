@@ -20,7 +20,7 @@ vi.mock("../lib/server/site-service", () => ({
 }));
 vi.mock("@surge/config", () => ({ getServerEnv: mocks.getServerEnv }));
 
-import { POST } from "../app/api/sites/route";
+import { POST } from "../app/(main)/api/sites/route";
 
 function unauthorized(status: number) {
   return new Response(JSON.stringify({ error: { code: status === 401 ? "authentication_required" : "email_verification_required" } }), {

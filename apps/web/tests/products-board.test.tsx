@@ -2,7 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ProductsBoardView } from "../components/products/products-board";
 import { buyLinkLabel, isProductsBoardPublished, parseProductsBoard, PRODUCTS_BOARD, PRODUCTS_BOARD_PATH, type ProductsBoard } from "../lib/products";
-import { generateMetadata } from "../app/top-10/san-pham-dang-len/page";
+import { generateMetadata } from "../app/(main)/top-10/san-pham-dang-len/page";
 import { SOURCE_KEYS } from "../lib/trends/types";
 import raw from "../data/products-vn.json";
 

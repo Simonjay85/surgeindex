@@ -19,7 +19,7 @@ vi.mock("../lib/server/turnstile", () => ({ verifyTurnstile: mocks.verifyTurnsti
 vi.mock("../lib/server/client-ip", () => ({ getTrustedClientIp: mocks.getTrustedClientIp }));
 vi.mock("@surge/config", () => ({ getServerEnv: mocks.getServerEnv }));
 
-import { GET, POST } from "../app/api/auth/[...all]/route";
+import { GET, POST } from "../app/(main)/api/auth/[...all]/route";
 
 async function errorBody(response: Response) {
   return response.json() as Promise<{ error?: { code?: string; message?: string } }>;
