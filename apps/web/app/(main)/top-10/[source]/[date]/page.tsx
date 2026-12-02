@@ -13,8 +13,21 @@ export function generateStaticParams() {
   return [];
 }
 
-function clip(t: string): string {
-  return t.length > 80 ? `${t.slice(0, 77).trimEnd()}…` : t;
+function clip(title: string, maxLength: number): string {
+  return title.length > maxLength ? `${title.slice(0, maxLength - 3).trimEnd()}…` : title;
+}
+
+function describeAmazonArchive(day: string, board: TrendBoard | undefined): string {
+  const firstTitle = board?.items[0]?.title;
+  const lead = firstTitle ? `, led by “${clip(firstTitle, 40)}”` : "";
+  switch (board?.via) {
+    case "amazon.com best sellers (department leaders)":
+      return `Amazon Best Sellers by department for ${day}${lead}. Heat Score is shown separately.`;
+    case "amazon.com movers & shakers":
+      return `Amazon Movers & Shakers for ${day}${lead}. Rankings track 24-hour gains in sales rank.`;
+    default:
+      return `Daily Amazon archive for ${day}${lead}.`;
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ source: string; date: string }> }): Promise<Metadata> {
@@ -22,9 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<{ source: s
   const meta = getSourceMeta(source);
   if (!meta || !isArchiveDate(date)) return {};
   const snapshot = await getDailySnapshot(date);
-  const first = findBoard(snapshot, meta.key, primaryRegion(meta))?.items[0];
-  const title = `Top 10 on ${meta.name} — ${formatLongDate(date)}`;
-  const description = `What was trending on ${meta.name} on ${formatLongDate(date)}${first ? `, led by “${clip(first.title)}”` : ""}. Daily Top 10 archive with Heat Scores.`;
+  const board = findBoard(snapshot, meta.key, primaryRegion(meta));
+  const first = board?.items[0];
+  const day = formatLongDate(date);
+  const title = `Top 10 on ${meta.name} — ${day}`;
+  const description = meta.key === "amazon"
+    ? describeAmazonArchive(day, board)
+    : `What was trending on ${meta.name} on ${day}${first ? `, led by “${clip(first.title, 80)}”` : ""}. Daily Top 10 archive with Heat Scores.`;
   return {
     title,
     description,
