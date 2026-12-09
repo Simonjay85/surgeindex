@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/vn/stories" },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "/vn/stories", locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "/vn/stories", locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image.png"] },
 };
 
 export default function StoriesIndexPage() {

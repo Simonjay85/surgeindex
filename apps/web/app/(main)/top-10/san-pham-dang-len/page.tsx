@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
     title: { absolute: TITLE },
     description: DESCRIPTION,
     alternates: { canonical: PRODUCTS_BOARD_PATH },
-    openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: PRODUCTS_BOARD_PATH, locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: PRODUCTS_BOARD_PATH, locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
     // Draft boards are reachable for preview only: never indexed.
     robots: published ? undefined : { index: false, follow: false },
   };

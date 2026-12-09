@@ -32,7 +32,7 @@ export function storyArticleJsonLd(story: Story, base = siteBase()) {
     citation: story.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: { "@type": "Organization", name: s.publisher } })),
     author: { "@type": "Organization", name: "SurgeIndex", url: base },
     publisher: { "@type": "Organization", name: "SurgeIndex", url: base, logo: { "@type": "ImageObject", url: `${base}/icon.svg` } },
-    image: [`${base}/opengraph-image`],
+    image: [`${base}/opengraph-image.png`],
   };
 }
 

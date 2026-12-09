@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/vn/ung-ho" },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "/vn/ung-ho", locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "/vn/ung-ho", locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
 };
 
 // Donation channels come only from env vars; re-read hourly.

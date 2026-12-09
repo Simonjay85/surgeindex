@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/vn/gui-tin" },
   robots: { index: false, follow: true },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "/vn/gui-tin", locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: "/vn/gui-tin", locale: "vi_VN", siteName: "SurgeIndex", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
 };
 
 export default function TipPage() {

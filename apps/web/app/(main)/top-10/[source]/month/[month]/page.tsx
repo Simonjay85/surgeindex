@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ source: s
     title,
     description,
     alternates: { canonical: `/top-10/${meta.key}/month/${month}` },
-    openGraph: { title: `${title} · SurgeIndex`, description, type: "article", url: `/top-10/${meta.key}/month/${month}`, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: `${title} · SurgeIndex`, description, images: ["/opengraph-image"] },
+    openGraph: { title: `${title} · SurgeIndex`, description, type: "article", url: `/top-10/${meta.key}/month/${month}`, images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: `${title} · SurgeIndex`, description, images: ["/opengraph-image.png"] },
     robots: meta.comingSoon ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
