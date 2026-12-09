@@ -241,7 +241,7 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
               <h2>Roundups</h2>
               <ul className="t-otherboards">
                 <li>
-                  <Link href={`/top-10/${meta.key}/month/${latestMonth}`}>This month on {meta.name}</Link>
+                  <Link href={`/top-10/${meta.key}/month`}>Latest monthly roundup for {meta.name}</Link>
                 </li>
                 <li>
                   <Link href={`/top-10/month/${latestMonth}`}>All boards this month</Link>
