@@ -4,7 +4,7 @@
 // The second copy is aria-hidden decoration: it is not rendered into the
 // server HTML (saves ~50 KB) and only mounts after hydration.
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { formatCompact } from "../../lib/trends/format";
 import { externalRel, formatMetricValue, getSourceMeta, type TrendBoard, type TrendItem, type TrendSource } from "../../lib/trends/types";
 import { BoardFreshness } from "./freshness";
@@ -17,9 +17,20 @@ export interface TickerGhostEntry {
   board: Pick<TrendBoard, "status" | "fetchedAt" | "note">;
 }
 
+function subscribeToMount() {
+  return () => {};
+}
+
+function getClientMounted() {
+  return true;
+}
+
+function getServerMounted() {
+  return false;
+}
+
 export function TickerGhost({ entries, serverNow }: { entries: TickerGhostEntry[]; serverNow: number }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(subscribeToMount, getClientMounted, getServerMounted);
   if (!mounted) return null;
   return (
     <ul className="t-ticker-track" aria-hidden>

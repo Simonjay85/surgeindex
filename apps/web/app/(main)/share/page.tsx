@@ -66,7 +66,7 @@ export default async function ShareImagesPage() {
                   <a className="t-share-btn is-primary" href={busted} download={file}>
                     <Download size={15} aria-hidden="true" /> Download PNG
                   </a>
-                  <CopyCaption text={caption} id={captionId} labels={{ copy: "Copy caption", copied: "Caption copied" }} />
+                  <CopyCaption text={caption} labels={{ copy: "Copy caption", copied: "Caption copied" }} />
                 </div>
                 <label className="t-share-label" htmlFor={captionId}>
                   Caption

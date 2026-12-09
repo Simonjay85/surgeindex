@@ -68,7 +68,7 @@ export default async function SharePage() {
                   <a className="t-share-btn is-primary" href={busted} download={file}>
                     <Download size={15} aria-hidden="true" /> Tải ảnh PNG
                   </a>
-                  <CopyCaption text={caption} id={captionId} />
+                  <CopyCaption text={caption} />
                 </div>
                 <label className="t-share-label" htmlFor={captionId}>
                   Caption

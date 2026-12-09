@@ -12,7 +12,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        // Everything except the iframe embeds: those are meant to be framed
+        // from other sites, so X-Frame-Options/frame-ancestors must not apply.
+        source: "/((?!embed).*)",
         headers: [
           { key: "Content-Security-Policy-Report-Only", value: "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
