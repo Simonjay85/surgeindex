@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SourceView } from "../../../../components/trends/source-view";
 import { itemListJsonLd, JsonLd, TrendShell } from "../../../../components/trends/ui";
-import { findBoard, getLatestSnapshot, listArchiveDates } from "../../../../lib/trends/read";
+import { liveCommentary } from "../../../../lib/trends/commentary";
+import { findBoard, getDailySnapshot, getLatestSnapshot, listArchiveDates } from "../../../../lib/trends/read";
 import { boardId, getSourceMeta, getSourceMetaByBoardId, primaryRegion, SOURCE_KEYS, type SourceMeta, type TrendBoard, type TrendSnapshot } from "../../../../lib/trends/types";
 
 export const revalidate = 300;
@@ -60,9 +61,15 @@ export default async function SourcePage({ params }: { params: Promise<{ source:
   });
   const base = (process.env.NEXT_PUBLIC_APP_URL ?? "https://surgeindex.lol").replace(/\/$/, "");
   const primary = shown[0]!;
+  const snapshotTime = snapshot?.generatedAt ? Date.parse(snapshot.generatedAt) : Number.NaN;
+  const yesterdayDate = Number.isFinite(snapshotTime) ? new Date(snapshotTime - 86_400_000).toISOString().slice(0, 10) : null;
+  const yesterday = primary.items.length && yesterdayDate ? await getDailySnapshot(yesterdayDate) : null;
+  const commentary = liveCommentary(meta, primary, findBoard(yesterday, meta.key, primaryRegion(meta)));
   return (
     <TrendShell generatedAt={snapshot?.generatedAt ?? null}>
-      {primary.items.length ? <JsonLd data={itemListJsonLd(`Top 10 trending on ${meta.name}`, `${base}/top-10/${meta.key}`, primary.items)} /> : null}
+      {shown.filter((board) => board.items.length).map((board) => (
+        <JsonLd key={board.id} data={itemListJsonLd(`Top 10 trending on ${meta.name}${meta.regions.length > 1 ? ` (${meta.regionLabels[board.region]})` : ""}`, `${base}/top-10/${meta.key}`, board.items)} />
+      ))}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -74,7 +81,7 @@ export default async function SourcePage({ params }: { params: Promise<{ source:
           ],
         }}
       />
-      <SourceView meta={meta} boards={shown} generatedAt={snapshot?.generatedAt ?? null} archiveDates={meta.comingSoon ? [] : dates} />
+      <SourceView meta={meta} boards={shown} generatedAt={snapshot?.generatedAt ?? null} archiveDates={meta.comingSoon ? [] : dates} commentary={meta.comingSoon ? [] : commentary} availableSources={[...new Set(snapshot?.boards.filter((board) => board.items.length).map((board) => board.source) ?? [])]} siteBase={base} />
     </TrendShell>
   );
 }

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- remote thumbnails are rendered directly (lazy, sized) so the VPS never runs the image optimizer */
 import Link from "next/link";
+import { useId } from "react";
 import { ArrowUpRight, Flame, MessageSquare } from "lucide-react";
 import { formatCompact, formatFull, formatUtcTime, formatVnClock } from "../../lib/trends/format";
 import { externalRel, formatMetricValue, getSourceMeta, TREND_SOURCES, type SourceMeta, type TrendBoard, type TrendItem, type TrendSource } from "../../lib/trends/types";
@@ -46,16 +47,17 @@ export function brandStyle(color: string): React.CSSProperties {
 /* ───────────────────────────── Shell ───────────────────────────── */
 
 export function Logo() {
+  const gradientId = `si-g-${useId().replace(/:/g, "")}`;
   return (
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
       <defs>
-        <linearGradient id="si-g" x1="0" y1="1" x2="1" y2="0">
+        <linearGradient id={gradientId} x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" stopColor="#ff5a1f" />
           <stop offset=".55" stopColor="#ff2d6f" />
           <stop offset="1" stopColor="#8b6bff" />
         </linearGradient>
       </defs>
-      <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#si-g)" />
+      <rect x="1" y="1" width="30" height="30" rx="9" fill={`url(#${gradientId})`} />
       <path d="M7 21.5 12.2 16l3.6 3.4L24.5 10" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="24.5" cy="10" r="2.2" fill="#fff" />
     </svg>
@@ -255,11 +257,11 @@ export function CompactRow({ item, meta }: { item: TrendItem; meta: SourceMeta }
   );
 }
 
-export function FullRow({ item, meta }: { item: TrendItem; meta: SourceMeta }) {
+export function FullRow({ item, meta, idPrefix = meta.key }: { item: TrendItem; meta: SourceMeta; idPrefix?: string }) {
   const metric = metricText(item, meta);
   const longSubtitle = (item.subtitle?.length ?? 0) > 48;
   return (
-    <li className="t-frow" id={`rank-${item.rank}`} style={{ "--i": item.rank } as React.CSSProperties}>
+    <li className="t-frow" id={`rank-${idPrefix}-${item.rank}`} style={{ "--i": item.rank } as React.CSSProperties}>
       <div className="t-frow-rank">
         <span className={`t-numeral ${item.rank === 1 ? "is-first" : ""}`}>{String(item.rank).padStart(2, "0")}</span>
         <Movement item={item} />
@@ -476,5 +478,23 @@ export function itemListJsonLd(name: string, url: string, items: TrendItem[]) {
     numberOfItems: items.length,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: items.map((i) => ({ "@type": "ListItem", position: i.rank, name: i.title, url: i.url })),
+  };
+}
+
+/**
+ * Dataset markup for archive/rollup pages: each daily snapshot is a small
+ * dataset, downloadable as JSON through the public trends API.
+ */
+export function datasetJsonLd(name: string, url: string, description: string, temporalCoverage: string, apiUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name,
+    url,
+    description,
+    temporalCoverage,
+    isAccessibleForFree: true,
+    creator: { "@type": "Organization", name: "SurgeIndex", url: "https://surgeindex.lol" },
+    distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: apiUrl },
   };
 }

@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Code2, LineChart } from "lucide-react";
 import { formatLongDate, formatShortDate, formatUtcTime } from "../../lib/trends/format";
-import { TREND_SOURCES, type SourceMeta, type TrendBoard } from "../../lib/trends/types";
+import { TREND_SOURCES, type SourceMeta, type TrendBoard, type TrendSource } from "../../lib/trends/types";
+import { RELATED_BOARDS } from "../../lib/trends/related";
 import { RegionScope, RegionToggle } from "./client";
 import { PlatformIcon } from "./platform-icon";
+import { CopyCaption } from "../share/copy-caption";
 import { boardMeta, BoardSourceNote, brandStyle, ComingSoon, FullRow, StatusChip } from "./ui";
 
 const ORDER_EXPLANATION: Partial<Record<SourceMeta["key"], string>> = {
@@ -26,12 +28,33 @@ export interface SourceViewProps {
   archiveDates: string[];
   /** When set, the page is the archive for this UTC date. */
   archiveDate?: string;
+  /** Current-day snapshots are still filling and should not be called final. */
+  archiveIsCurrentDay?: boolean;
   prevDate?: string | null;
   nextDate?: string | null;
+  /** Data-driven "trend watch" lines (from lib/trends/commentary). */
+  commentary?: string[];
+  /** Sources with items in this archive day's snapshot (for same-day links). */
+  sameDaySources?: TrendSource[];
+  /** Sources with current items on the live snapshot. */
+  availableSources?: TrendSource[];
+  /** Absolute site base ("https://surgeindex.lol") for share/embed copy. */
+  siteBase?: string;
 }
 
-export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDate, prevDate, nextDate }: SourceViewProps) {
+export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDate, archiveIsCurrentDay = false, prevDate, nextDate, commentary, sameDaySources, availableSources, siteBase }: SourceViewProps) {
   const multi = meta.regions.length > 1 && boards.length > 1;
+  const latestMonth = archiveDates[0]?.slice(0, 7);
+  const latestYear = archiveDates[0]?.slice(0, 4);
+  const canonicalPath = `/top-10/${meta.key}${archiveDate ? `/${archiveDate}` : ""}`;
+  const pageUrl = siteBase ? `${siteBase}${canonicalPath}` : null;
+  const linkedSources = archiveDate ? sameDaySources ?? [] : availableSources ?? [];
+  const related = (RELATED_BOARDS[meta.key] ?? []).filter((rel) => {
+    const source = TREND_SOURCES.find((candidate) => candidate.key === rel.key);
+    return source && !source.comingSoon && linkedSources.includes(source.key);
+  });
+  const embedCode = siteBase ? `<iframe src="${siteBase}/embed/top-10/${meta.key}" width="100%" height="460" style="border:0;max-width:480px" loading="lazy" title="SurgeIndex Top 10 — ${meta.name}"></iframe>` : null;
+  const shareText = `Top 10 ${meta.name} — live rankings on SurgeIndex`;
   const title = archiveDate ? (
     <>
       Top 10 on {meta.name},
@@ -71,7 +94,7 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
               <PlatformIcon source={meta.key} size={34} />
             </span>
             <div>
-              <span className="t-kicker">{archiveDate ? "Daily archive" : meta.tagline}</span>
+              <span className="t-kicker">{archiveDate ? archiveIsCurrentDay ? "Daily snapshot" : "Daily archive" : meta.tagline}</span>
               <h1 className="t-src-title">{title}</h1>
             </div>
           </div>
@@ -79,7 +102,7 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
           <div className="t-src-meta">
             {archiveDate ? (
               <span className="t-pill">
-                <CalendarDays size={14} aria-hidden="true" /> Final snapshot of the day{generatedAt ? ` · ${formatUtcTime(generatedAt)}` : ""}
+                <CalendarDays size={14} aria-hidden="true" /> {archiveIsCurrentDay ? "Snapshot so far today" : "Last recorded snapshot of the day"}{generatedAt ? ` · ${formatUtcTime(generatedAt)}` : ""}
               </span>
             ) : null}
             {boards.map((b) => (
@@ -94,13 +117,25 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
 
       <div className="t-wrap t-src-layout">
         <div className="t-src-main">
+          {commentary?.length ? (
+            <section className="t-watch" style={brandStyle(meta.color)} aria-label={archiveDate ? "How the day moved" : "Trend watch"}>
+              <h2 className="t-watch-title">
+                <LineChart size={15} aria-hidden="true" /> {archiveDate ? "How the day moved" : "Trend watch"}
+              </h2>
+              <ul className="t-watch-list" lang={meta.lang}>
+                {commentary.map((line, i) => (
+                  <li key={i}>{line}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {boards.map((b) => (
             <div key={b.id} data-only={multi ? b.region : undefined}>
               {multi ? <h2 className="t-src-region">{meta.regionLabels[b.region]}</h2> : null}
               {b.items.length ? (
                 <ol className="t-flist" style={brandStyle(meta.color)}>
                   {b.items.map((item) => (
-                    <FullRow key={item.id} item={item} meta={boardMeta(meta, b)} />
+                    <FullRow key={item.id} item={item} meta={boardMeta(meta, b)} idPrefix={b.id} />
                   ))}
                 </ol>
               ) : b.status === "soon" ? (
@@ -147,6 +182,45 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
               Methodology <ArrowUpRight size={13} aria-hidden="true" />
             </Link>
           </div>
+          {related.length ? (
+            <div className="t-side-card">
+              <h2>Related boards</h2>
+              <ul className="t-otherboards">
+                {related.map((rel) => {
+                  const s = TREND_SOURCES.find((x) => x.key === rel.key);
+                  if (!s) return null;
+                  return (
+                    <li key={rel.key}>
+                      <Link href={`/top-10/${s.key}${archiveDate ? `/${archiveDate}` : ""}`} style={brandStyle(s.color)}>
+                        <PlatformIcon source={s.key} size={14} /> {s.name}
+                      </Link>
+                      <span className="t-rel-note">{rel.note}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
+          {archiveDate && sameDaySources?.length ? (
+            <div className="t-side-card">
+              <h2>This day on other boards</h2>
+              <ul className="t-otherboards">
+                {sameDaySources
+                  .filter((k) => k !== meta.key)
+                  .map((k) => {
+                    const s = TREND_SOURCES.find((x) => x.key === k);
+                    if (!s) return null;
+                    return (
+                      <li key={k}>
+                        <Link href={`/top-10/${s.key}/${archiveDate}`} style={brandStyle(s.color)}>
+                          <PlatformIcon source={s.key} size={14} /> {s.name}
+                        </Link>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+          ) : null}
           {archiveDates.length ? (
             <div className="t-side-card">
               <h2>Daily archive</h2>
@@ -162,10 +236,53 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
               </ul>
             </div>
           ) : null}
+          {latestMonth ? (
+            <div className="t-side-card">
+              <h2>Roundups</h2>
+              <ul className="t-otherboards">
+                <li>
+                  <Link href={`/top-10/${meta.key}/month/${latestMonth}`}>This month on {meta.name}</Link>
+                </li>
+                <li>
+                  <Link href={`/top-10/month/${latestMonth}`}>All boards this month</Link>
+                </li>
+                {latestYear ? (
+                  <li>
+                    <Link href={`/top-10/review/${latestYear}`}>Year in review {latestYear}</Link>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+          ) : null}
+          {pageUrl ? (
+            <div className="t-side-card">
+              <h2>Share this board</h2>
+              <div className="t-share-row">
+                <CopyCaption text={pageUrl} labels={{ copy: "Copy link", copied: "Copied" }} />
+                <a
+                  className="t-share-btn"
+                  href={`https://twitter.com/intent/tweet?${new URLSearchParams({ text: shareText, url: pageUrl }).toString()}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Post on X
+                </a>
+              </div>
+              {!archiveDate && embedCode ? (
+                <div className="t-embed">
+                  <p className="t-embed-hint">
+                    <Code2 size={13} aria-hidden="true" /> Embed the live board
+                  </p>
+                  <textarea id="si-embed-code" className="t-embed-code" readOnly rows={4} value={embedCode} />
+                  <CopyCaption text={embedCode} labels={{ copy: "Copy embed code", copied: "Copied" }} />
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           <div className="t-side-card">
             <h2>Other boards</h2>
             <ul className="t-otherboards">
-              {TREND_SOURCES.filter((s) => s.key !== meta.key && !s.comingSoon).map((s) => (
+              {TREND_SOURCES.filter((s) => s.key !== meta.key && !s.comingSoon && linkedSources.includes(s.key)).map((s) => (
                 <li key={s.key}>
                   <Link href={`/top-10/${s.key}`} style={brandStyle(s.color)}>
                     <PlatformIcon source={s.key} size={14} /> {s.name}
