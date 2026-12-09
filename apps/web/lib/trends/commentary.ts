@@ -18,13 +18,24 @@ function quotedList(items: TrendItem[], max = 2): string {
   return items.slice(0, max).map((i) => `“${clip(i.title, 48)}”`).join(", ");
 }
 
+interface Climber {
+  item: TrendItem;
+  fromRank: number;
+  toRank: number;
+  gain: number;
+}
+
 /** Items present in both boards, biggest rank gains first. */
-function climbers(board: TrendBoard, prev: TrendBoard | undefined): TrendItem[] {
-  if (!prev) return [];
-  const before = new Map(prev.items.map((i) => [i.id, i.rank]));
+function climbers(board: TrendBoard, comparison: TrendBoard | undefined): Climber[] {
+  if (!comparison) return [];
+  const before = new Map(comparison.items.map((i) => [i.id, i.rank]));
   return board.items
-    .filter((i) => before.has(i.id) && before.get(i.id)! > i.rank)
-    .sort((a, b) => before.get(b.id)! - b.rank - (before.get(a.id)! - a.rank));
+    .flatMap((item) => {
+      const fromRank = before.get(item.id);
+      if (fromRank === undefined || fromRank <= item.rank) return [];
+      return [{ item, fromRank, toRank: item.rank, gain: fromRank - item.rank }];
+    })
+    .sort((a, b) => b.gain - a.gain);
 }
 
 function split(board: TrendBoard, prev: TrendBoard | undefined) {
@@ -77,8 +88,8 @@ export function liveCommentary(meta: SourceMeta, board: TrendBoard, yesterday: T
     const b = ups[1];
     lines.push(
       vi
-        ? `Tăng mạnh nhất: “${clip(a.title, 48)}” từ #${a.prevRank} lên #${a.rank}${b ? `; “${clip(b.title, 40)}” cũng lên (#${b.prevRank} → #${b.rank})` : ""}.`
-        : `Biggest climb: “${clip(a.title, 48)}” moved #${a.prevRank} → #${a.rank}${b ? `, and “${clip(b.title, 40)}” also gained (#${b.prevRank} → #${b.rank})` : ""}.`,
+        ? `Tăng mạnh nhất: “${clip(a.item.title, 48)}” từ #${a.fromRank} lên #${a.toRank}${b ? `; “${clip(b.item.title, 40)}” cũng lên (#${b.fromRank} → #${b.toRank})` : ""}.`
+        : `Biggest climb: “${clip(a.item.title, 48)}” moved #${a.fromRank} → #${a.toRank}${b ? `, and “${clip(b.item.title, 40)}” also gained (#${b.fromRank} → #${b.toRank})` : ""}.`,
     );
   }
 
@@ -127,7 +138,7 @@ export function archiveCommentary(meta: SourceMeta, board: TrendBoard, prev: Tre
   const ups = climbers(board, comparison);
   if (ups.length) {
     const a = ups[0]!;
-    lines.push(vi ? `“${clip(a.title, 48)}” là cú leo lớn nhất của ngày: #${a.prevRank} → #${a.rank}.` : `The day's biggest climb: “${clip(a.title, 48)}” moved #${a.prevRank} → #${a.rank}.`);
+    lines.push(vi ? `“${clip(a.item.title, 48)}” là cú leo lớn nhất của ngày: #${a.fromRank} → #${a.toRank}.` : `The day's biggest climb: “${clip(a.item.title, 48)}” moved #${a.fromRank} → #${a.toRank}.`);
   }
 
   const { newcomers, dropped } = split(board, comparison);

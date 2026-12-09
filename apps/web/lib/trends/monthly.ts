@@ -76,7 +76,9 @@ export async function getMonthBoard(monthOrYear: string, meta: SourceMeta, regio
 
   for (const { date, snapshot } of days) {
     const board = snapshot.boards.find((b) => b.id === id);
-    if (!board?.items.length) continue;
+    // Ingest carries the last good board forward when a fetch fails. Count it
+    // once on the date it was actually fetched, not again on every stale day.
+    if (!board?.items.length || board.fetchedAt?.slice(0, 10) !== date) continue;
     boardDates.push(date);
     fetchedAt = board.fetchedAt ?? snapshot.generatedAt;
     via = board.via ?? via;

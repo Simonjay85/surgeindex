@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { archiveCommentary, liveCommentary } from "../lib/trends/commentary";
 import { TREND_SOURCES, type TrendBoard, type TrendItem } from "../lib/trends/types";
 
-const item = (id: string, rank: number): TrendItem => ({
+const item = (id: string, rank: number, prevRank: number | null = null): TrendItem => ({
   id,
   title: `Story ${id}`,
   url: `https://example.com/${id}`,
   metric: null,
   rank,
-  prevRank: null,
+  prevRank,
   movement: "none",
   rankHistory: [],
   velocityPerHour: null,
@@ -41,6 +41,17 @@ describe("trend commentary", () => {
     const yesterday = board([item("b", 1), item("c", 2)]);
 
     expect(archiveCommentary(meta, today, yesterday).join(" ")).toContain("1 of 2 listed entries debuted");
+  });
+
+  it("uses comparison-snapshot ranks instead of stale or missing hourly prevRank values", () => {
+    const current = board([item("a", 2, 2)]);
+    const comparison = board([item("a", 8)]);
+
+    for (const lines of [liveCommentary(meta, current, comparison), archiveCommentary(meta, current, comparison)]) {
+      expect(lines.join(" ")).toContain("#8 → #2");
+      expect(lines.join(" ")).not.toContain("#2 → #2");
+    }
+    expect(liveCommentary(meta, board([item("a", 2, null)]), comparison).join(" ")).toContain("#8 → #2");
   });
 
   it("does not call a current-day snapshot final", () => {
