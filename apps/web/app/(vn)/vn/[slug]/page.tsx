@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StoryView } from "../../../../components/stories/story-view";
+import { EditorialSections } from "../../../../components/trends/editorial";
 import { JsonLd, TrendShell } from "../../../../components/trends/ui";
 import { getStory } from "../../../../lib/stories";
 import { storyArticleJsonLd, storyBreadcrumbJsonLd, storyFaqJsonLd, storyLiveBlogJsonLd } from "../../../../lib/stories/seo";
@@ -51,6 +53,23 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       <JsonLd data={storyBreadcrumbJsonLd(story)} />
       <JsonLd data={storyFaqJsonLd(story)} />
       <StoryView story={story} live={live} tipSiteKey={process.env.TURNSTILE_SITE_KEY || undefined} donateEnabled={getDonateConfig().enabled} />
+      {story.editorial_sections.length ? (
+        <div className="t-wrap" lang="en">
+          <EditorialSections sections={story.editorial_sections} />
+          <div className="t-prose">
+            <section>
+              <h2>Explore more</h2>
+              <ul>
+                <li><Link href="/vn/stories">Surge Stories — những câu chuyện đã qua đỉnh</Link></li>
+                <li><Link href="/vn/gui-tin">Gửi tin nóng — đề xuất một câu chuyện</Link></li>
+                <li><Link href="/top-10/news">Báo VN đang nóng — the Top 10 news board</Link></li>
+                <li><Link href="/top-10">All Top 10 trend boards</Link></li>
+                <li><Link href="/methodology">How SurgeIndex rankings and Heat Score work</Link></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      ) : null}
     </TrendShell>
   );
 }
