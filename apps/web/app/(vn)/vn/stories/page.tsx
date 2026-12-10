@@ -4,12 +4,14 @@ import { ArrowUpRight } from "lucide-react";
 import { StoryStatusBadge } from "../../../../components/stories/story-view";
 import { LiveBadge } from "../../../../components/stories/live-blog";
 import { TipForm } from "../../../../components/tips/tip-form";
+import { EditorialFaqBlock, EditorialSections } from "../../../../components/trends/editorial";
 import { JsonLd, TrendShell } from "../../../../components/trends/ui";
+import { faqPageJsonLd, VN_STORIES } from "../../../../lib/trends/editorial";
 import { listStories } from "../../../../lib/stories";
 import { siteBase } from "../../../../lib/stories/seo";
 
-const TITLE = "Surge Story — những câu chuyện đã qua đỉnh | SurgeIndex VN";
-const DESCRIPTION = "Bản ghi lại các câu chuyện mạng xã hội Việt Nam đã qua đỉnh: bắt đầu từ đâu, lan ra sao, và nguồn báo chí cho từng mốc.";
+const TITLE = VN_STORIES.title;
+const DESCRIPTION = VN_STORIES.description;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -87,6 +89,23 @@ export default function StoriesIndexPage() {
               <TipForm siteKey={process.env.TURNSTILE_SITE_KEY || undefined} page="/vn/stories" />
             </div>
           </section>
+        </div>
+        <div className="t-wrap" lang="en">
+          <EditorialSections sections={VN_STORIES.sections} />
+          <div className="t-prose">
+            <section>
+              <h2>Explore more</h2>
+              <ul>
+                <li><Link href="/vn/truong-giang">Câu chuyện Trường Giang — câu chuyện hiện có</Link></li>
+                <li><Link href="/vn/gui-tin">Gửi tin nóng — đề xuất một câu chuyện</Link></li>
+                <li><Link href="/top-10/news">Báo VN đang nóng — the Top 10 news board</Link></li>
+                <li><Link href="/top-10">All Top 10 trend boards</Link></li>
+                <li><Link href="/methodology">How SurgeIndex rankings and Heat Score work</Link></li>
+              </ul>
+            </section>
+          </div>
+          <EditorialFaqBlock items={VN_STORIES.faq} />
+          <JsonLd data={faqPageJsonLd(VN_STORIES.faq)} />
         </div>
       </div>
     </TrendShell>

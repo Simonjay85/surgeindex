@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, TrendingUp } from "lucide-react";
+import { EditorialFaqBlock, EditorialSections } from "../../../components/trends/editorial";
 import { PlatformIcon } from "../../../components/trends/platform-icon";
-import { brandStyle, StatusChip, TrendShell } from "../../../components/trends/ui";
+import { brandStyle, JsonLd, StatusChip, TrendShell } from "../../../components/trends/ui";
+import { faqPageJsonLd, TOP10_INDEX } from "../../../lib/trends/editorial";
 import { formatCompact } from "../../../lib/trends/format";
 import { isProductsBoardPublished, PRODUCTS_BOARD, PRODUCTS_BOARD_PATH } from "../../../lib/products";
 import { findBoard, getLatestSnapshot } from "../../../lib/trends/read";
@@ -11,10 +13,11 @@ import { boardId, formatMetricValue, primaryRegion, TREND_SOURCES, type TrendBoa
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Every Top 10 board",
-  description: "All SurgeIndex Top 10 boards in one place: Google Trends, YouTube, Wikipedia, Reddit, Hacker News, GitHub, Amazon, eBay and more, refreshed every hour.",
+  title: { absolute: TOP10_INDEX.title },
+  description: TOP10_INDEX.description,
   alternates: { canonical: "/top-10" },
-  openGraph: { title: "Every Top 10 board · SurgeIndex", description: "All SurgeIndex Top 10 boards in one place, refreshed every hour.", url: "/top-10", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  openGraph: { title: TOP10_INDEX.title, description: TOP10_INDEX.description, url: "/top-10", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: TOP10_INDEX.title, description: TOP10_INDEX.description, images: ["/opengraph-image"] },
 };
 
 export default async function BoardsIndexPage() {
@@ -25,7 +28,7 @@ export default async function BoardsIndexPage() {
         <div className="t-wrap">
           <span className="t-kicker">All boards</span>
           <h1 className="t-display is-medium">
-            Pick a <em>platform.</em>
+            Explore the <em>Top 10 trend boards</em>
           </h1>
           <p className="t-lede">Explore Top 10 boards from public charts and feeds. Each board has its own ordering; Heat Score is a separate indicator using available signals.</p>
         </div>
@@ -92,6 +95,11 @@ export default async function BoardsIndexPage() {
             </span>
           </Link>
         ) : null}
+      </div>
+      <JsonLd data={faqPageJsonLd(TOP10_INDEX.faq)} />
+      <div className="t-wrap">
+        <EditorialSections sections={TOP10_INDEX.sections} />
+        <EditorialFaqBlock items={TOP10_INDEX.faq} />
       </div>
     </TrendShell>
   );

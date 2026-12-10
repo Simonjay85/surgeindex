@@ -40,9 +40,11 @@ export interface SourceViewProps {
   availableSources?: TrendSource[];
   /** Absolute site base ("https://surgeindex.lol") for share/embed copy. */
   siteBase?: string;
+  /** Rendered at the end of the main column (explainer sections, FAQ). */
+  below?: React.ReactNode;
 }
 
-export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDate, archiveIsCurrentDay = false, prevDate, nextDate, commentary, sameDaySources, availableSources, siteBase }: SourceViewProps) {
+export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDate, archiveIsCurrentDay = false, prevDate, nextDate, commentary, sameDaySources, availableSources, siteBase, below }: SourceViewProps) {
   const multi = meta.regions.length > 1 && boards.length > 1;
   const latestMonth = archiveDates[0]?.slice(0, 7);
   const latestYear = archiveDates[0]?.slice(0, 4);
@@ -171,6 +173,7 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
               )}
             </nav>
           ) : null}
+          {below}
         </div>
 
         <aside className="t-src-side">

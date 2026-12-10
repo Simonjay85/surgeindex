@@ -102,6 +102,8 @@ export const storySchema = z
     sources: z.array(storySourceSchema).min(1),
     sources_note: text.optional(),
     related_entities: z.array(text).default([]),
+    /** Optional editorial sections rendered below the story (approved per-page SEO copy). */
+    editorial_sections: z.array(z.object({ heading: text, copy: text })).default([]),
     newsletter: z.object({ title: text, status: z.literal("coming-soon"), label: text }),
     /**
      * Live blog mode ("Cập nhật trực tiếp"). Updates live outside the repo in

@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialFaqBlock, EditorialSections } from "../../../components/trends/editorial";
 import { ProsePage } from "../../../components/trends/prose-page";
+import { JsonLd } from "../../../components/trends/ui";
+import { faqPageJsonLd, METHODOLOGY } from "../../../lib/trends/editorial";
 import { TREND_VELOCITY_REFERENCE, TREND_HEAT_WEIGHTS } from "@surge/scoring";
 import { formatCompact } from "../../../lib/trends/format";
 import { isProductsBoardPublished, PRODUCTS_BOARD_PATH } from "../../../lib/products";
 
 export const metadata: Metadata = {
-  title: "Methodology — how the Top 10 and Heat Score work",
-  description: "Where each SurgeIndex Top 10 comes from, how its order is determined, and how Heat Score uses available signals.",
+  title: { absolute: METHODOLOGY.title },
+  description: METHODOLOGY.description,
   alternates: { canonical: "/methodology" },
+  openGraph: { title: METHODOLOGY.title, description: METHODOLOGY.description, url: "/methodology", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: METHODOLOGY.title, description: METHODOLOGY.description, images: ["/opengraph-image"] },
 };
 
 const REF_ROWS: Array<{ key: keyof typeof TREND_VELOCITY_REFERENCE; name: string; unit: string; source: string }> = [
@@ -86,6 +91,11 @@ export default function MethodologyPage() {
           <p>Một số link mua là link affiliate (Shopee, TikTok Shop): SurgeIndex có thể nhận hoa hồng, giá người mua trả không đổi, và hoa hồng không ảnh hưởng thứ hạng.</p>
         </section>
       ) : null}
+      <EditorialSections
+        sections={METHODOLOGY.sections.map((s, i) => ({ ...s, heading: `${(isProductsBoardPublished() ? 7 : 6) + i} · ${s.heading}` }))}
+      />
+      <JsonLd data={faqPageJsonLd(METHODOLOGY.faq)} />
+      <EditorialFaqBlock items={METHODOLOGY.faq} />
     </ProsePage>
   );
 }

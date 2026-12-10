@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SourceView } from "../../../../components/trends/source-view";
+import { EditorialFaqBlock, EditorialSections } from "../../../../components/trends/editorial";
 import { itemListJsonLd, JsonLd, TrendShell } from "../../../../components/trends/ui";
 import { liveCommentary } from "../../../../lib/trends/commentary";
+import { faqPageJsonLd, HUB_FAQ, HUB_SECTIONS, hubMetadata } from "../../../../lib/trends/editorial";
 import { findBoard, getDailySnapshot, getLatestSnapshot, listArchiveDates } from "../../../../lib/trends/read";
 import { boardId, getSourceMeta, getSourceMetaByBoardId, primaryRegion, SOURCE_KEYS, type SourceMeta, type TrendBoard, type TrendSnapshot } from "../../../../lib/trends/types";
 
@@ -24,29 +26,22 @@ function isEmptyBoard(snapshot: TrendSnapshot | null, meta: SourceMeta): boolean
   return boards.every((b) => !b || (b.status === "soon" && !b.items.length));
 }
 
-function clip(t: string): string {
-  return t.length > 80 ? `${t.slice(0, 77).trimEnd()}…` : t;
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ source: string }> }): Promise<Metadata> {
   const { source } = await params;
   const meta = resolveMeta(source);
   if (!meta) return {};
   const snapshot = await getLatestSnapshot();
-  const first = findBoard(snapshot, meta.key, primaryRegion(meta))?.items[0];
-  const title = `Top 10 ${meta.name} — updated hourly`;
-  // Keep the description under 160 chars: tagline, an optional #1 teaser clipped
-  // to fit, then the update cadence.
-  const lead = `${meta.name} — ${meta.tagline}.`;
-  const teaser = first ? ` #1 right now: “${clip(first.title)}”.` : "";
-  const room = 160 - lead.length - teaser.length - " Updated hourly.".length;
-  const description = room >= 0 ? `${lead}${teaser} Updated hourly.` : `${lead} Top 10 updated hourly.`;
+  const board = findBoard(snapshot, meta.key, primaryRegion(meta));
+  // Stable board copy: no current #1 item and no unqualified "right now".
+  // Delayed-aware sources (Reddit) switch to the honest delayed description.
+  const delayed = board ? board.status !== "live" : !meta.comingSoon;
+  const { title, description } = hubMetadata(meta, delayed);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/top-10/${meta.key}` },
-    openGraph: { title: `${title} · SurgeIndex`, description, type: "website", url: `/top-10/${meta.key}`, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: `${title} · SurgeIndex`, description, images: ["/opengraph-image"] },
+    openGraph: { title, description, type: "website", url: `/top-10/${meta.key}`, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
     robots: isEmptyBoard(snapshot, meta) ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
@@ -65,6 +60,8 @@ export default async function SourcePage({ params }: { params: Promise<{ source:
   const yesterdayDate = Number.isFinite(snapshotTime) ? new Date(snapshotTime - 86_400_000).toISOString().slice(0, 10) : null;
   const yesterday = primary.items.length && yesterdayDate ? await getDailySnapshot(yesterdayDate) : null;
   const commentary = liveCommentary(meta, primary, findBoard(yesterday, meta.key, primaryRegion(meta)));
+  const sections = HUB_SECTIONS[meta.key] ?? [];
+  const faq = HUB_FAQ[meta.key] ?? [];
   return (
     <TrendShell generatedAt={snapshot?.generatedAt ?? null}>
       {shown.filter((board) => board.items.length).map((board) => (
@@ -81,7 +78,22 @@ export default async function SourcePage({ params }: { params: Promise<{ source:
           ],
         }}
       />
-      <SourceView meta={meta} boards={shown} generatedAt={snapshot?.generatedAt ?? null} archiveDates={meta.comingSoon ? [] : dates} commentary={meta.comingSoon ? [] : commentary} availableSources={[...new Set(snapshot?.boards.filter((board) => board.items.length).map((board) => board.source) ?? [])]} siteBase={base} />
+      {faq.length ? <JsonLd data={faqPageJsonLd(faq)} /> : null}
+      <SourceView
+        meta={meta}
+        boards={shown}
+        generatedAt={snapshot?.generatedAt ?? null}
+        archiveDates={meta.comingSoon ? [] : dates}
+        commentary={meta.comingSoon ? [] : commentary}
+        availableSources={[...new Set(snapshot?.boards.filter((board) => board.items.length).map((board) => board.source) ?? [])]}
+        siteBase={base}
+        below={
+          <>
+            <EditorialSections sections={sections} />
+            <EditorialFaqBlock items={faq} />
+          </>
+        }
+      />
     </TrendShell>
   );
 }

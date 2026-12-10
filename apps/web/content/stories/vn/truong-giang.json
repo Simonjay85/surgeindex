@@ -32,8 +32,8 @@
   "last_updated": "2026-10-26",
   "last_updated_label": "26/10/2026",
   "seo": {
-    "title": "Trường Giang: từ Threads tới 2 Ngày 1 Đêm | SurgeIndex",
-    "description": "Timeline Trường Giang tháng 9/2026: clip cũ được đào lại trên Threads, làn sóng tranh luận, thư xin lỗi, thông báo tạm vắng mặt ở 2 Ngày 1 Đêm ngày 16/9, và tập 103 đầu tiên không có anh."
+    "title": "Trường Giang Timeline: Threads to 2 Ngày 1 Đêm | SurgeIndex",
+    "description": "Follow the September 2026 Trường Giang timeline from Threads discussion through reported show updates, with dated milestones and source links for context."
   },
   "quick_answer": "Đầu tháng 9/2026, các clip cũ của Trường Giang trong các gameshow nhiều năm trước bắt đầu được chia sẻ lại trên Threads và gây tranh luận về cách tương tác với đồng nghiệp và giới hạn của việc tạo tiếng cười. Sau đó nghệ sĩ đăng thư xin lỗi, nói rằng có lúc mình chưa đủ tinh tế, chưa đủ trưởng thành. Ngày 16/9/2026, Trường Giang thông báo tạm vắng mặt ở buổi quay 2 Ngày 1 Đêm sắp tới để “suy ngẫm và học hỏi thêm”. Tập 103, phát sóng tối 4/10/2026, là tập đầu tiên của hành trình Đồng Tháp không có Trường Giang.",
   "disclaimer": "Trang này chỉ tóm tắt diễn biến theo nguồn báo chí và link về nguồn. SurgeIndex không kết luận đúng / sai về các clip cũ, và không đăng lại nội dung clip.",
@@ -270,6 +270,18 @@
     {
       "q": "Trường Giang đã trở lại 2 Ngày 1 Đêm chưa?",
       "a": "Tính tới 26/10/2026, các nguồn đã kiểm tra chưa ghi nhận thông báo trở lại. Trang này sẽ cập nhật khi có thông tin mới từ nhà sản xuất hoặc từ chính nghệ sĩ."
+    },
+    {
+      "q": "What time period does this Trường Giang story cover?",
+      "a": "The verified live timeline covers the September 2026 events described on this page; later milestones need new source review."
+    },
+    {
+      "q": "Does HTTP 200 prove a source supports every detail?",
+      "a": "No. It confirms the URL responds; an editor must verify each claim against the source text and publication date."
+    },
+    {
+      "q": "Should the story add newer developments now?",
+      "a": "Only if a reputable source documents them and an editor verifies the date, wording, and relevance."
     }
   ],
   "follow_up": [
@@ -377,5 +389,27 @@
   ],
   "live_started_at": "2026-10-27T02:00:00+07:00",
   "exclude_from_boards": true,
-  "show_heat_score": false
+  "show_heat_score": false,
+  "editorial_sections": [
+    {
+      "heading": "Keep the timeline tied to its verified window",
+      "copy": "The live story describes events in September 2026, beginning with discussion of an older clip on Threads and continuing through a reported apology, a temporary absence from 2 Ngày 1 Đêm announced on September 16, and the first episode 103 without him. Keep the time window explicit and preserve each milestone’s cited source. The current material supports this chronology; it does not support adding later developments without new reporting."
+    },
+    {
+      "heading": "Separate reported facts from reaction",
+      "copy": "A timeline should make clear which details come from a named news report and which describe online discussion. Do not present a viral post as representative of all viewers, or infer motivation from the sequence alone. Where a source reports a statement or schedule change, attribute that claim directly. Keep the headline and summary neutral, especially when describing a living person and a debated public event."
+    },
+    {
+      "heading": "Source checks and maintenance",
+      "copy": "The 15 linked external sources present on the live story returned HTTP 200 in this audit, including news coverage from Vietnamese publishers and Google News links. HTTP status confirms access only; an editor still needs to review that each page supports the milestone attached to it. Preserve the source publication date and check for later corrections before publishing any new interpretation. The story’s FAQPage markup exists already, so visible answers and structured data should remain synchronized."
+    },
+    {
+      "heading": "When to add a milestone",
+      "copy": "Add a milestone only when a reputable source documents a new event and its date. Record what the source says, distinguish it from editorial context, and update the “as of” date. If there is no verified development, leave the existing timeline bounded to September rather than adding a generic “latest” section. This keeps the page useful as a historical record and prevents an older story from implying that new reporting has been checked."
+    },
+    {
+      "heading": "Keep personal claims tightly attributed",
+      "copy": "Because the timeline concerns a named public figure, use neutral descriptions and attribute statements to the outlet or direct source that reported them. Do not infer private intent, repeat unverified allegations, or present reactions from selected posts as representative sentiment. If a source changes or removes a story, note the status and seek another reliable source before changing the milestone. The existing timeline should remain bounded by what its dated references establish."
+    }
+  ]
 }
