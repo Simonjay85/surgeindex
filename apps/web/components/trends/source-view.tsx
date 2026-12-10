@@ -242,7 +242,7 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
               <ul className="t-otherboards">
                 {!meta.comingSoon ? (
                   <li>
-                    <Link href={`/top-10/${meta.key}/month/${latestMonth}`}>This month on {meta.name}</Link>
+                    <Link href={`/top-10/${meta.key}/month`}>Latest monthly roundup for {meta.name}</Link>
                   </li>
                 ) : null}
                 <li>
