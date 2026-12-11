@@ -243,9 +243,11 @@ export function SourceView({ meta, boards, generatedAt, archiveDates, archiveDat
             <div className="t-side-card">
               <h2>Roundups</h2>
               <ul className="t-otherboards">
-                <li>
-                  <Link href={`/top-10/${meta.key}/month`}>Latest monthly roundup for {meta.name}</Link>
-                </li>
+                {!meta.comingSoon ? (
+                  <li>
+                    <Link href={`/top-10/${meta.key}/month`}>Latest monthly roundup for {meta.name}</Link>
+                  </li>
+                ) : null}
                 <li>
                   <Link href={`/top-10/month/${latestMonth}`}>All boards this month</Link>
                 </li>
